@@ -80,11 +80,13 @@ const ReviewCard: React.FC<{ review: RecentReview }> = ({ review }) => (
         </div>
         <div className="rating-line">
           <span className="rating-value">
-            <StarIcon size={16} />
+            <StarIcon size={16} aria-hidden="true" />
+            <span className="reviews-page__sr-only">Rating:</span>
             &nbsp;{+review.rating}/5
           </span>
           <span className="rating-value">
-            <BrainIcon size={16} />
+            <BrainIcon size={16} aria-hidden="true" />
+            <span className="reviews-page__sr-only">Difficulty:</span>
             &nbsp;{+review.difficulty}/5
           </span>
         </div>
@@ -123,7 +125,10 @@ const ReviewCard: React.FC<{ review: RecentReview }> = ({ review }) => (
 
 const ReviewsPage: React.FC<ReviewsPageProps> = ({ reviews, failed }) => (
   <div className="page reviews-page">
-    <Helmet pageTitle="reviews" />
+    <Helmet
+      pageTitle="reviews"
+      description="The newest RateMyProfessors reviews of SFU instructors, with ratings, difficulty and comments, updated hourly."
+    />
     <main className="container">
       <h1 className="reviews-page__title">New reviews</h1>
       <p className="reviews-page__subtitle">
