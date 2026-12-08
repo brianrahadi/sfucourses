@@ -115,6 +115,12 @@ export interface Review {
   instructor_name?: string; // Added for course page context
 }
 
+// A review from the recent-reviews feed, with the instructor it was for
+export interface RecentReview extends Review {
+  instructor_name: string;
+  department: string;
+}
+
 // Instructor-level review data from RateMyProfessors
 export interface InstructorReviewData {
   professor_id: string;

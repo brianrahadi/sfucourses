@@ -114,6 +114,9 @@ export const HeaderNav: React.FC = () => {
             <Link href="/degree" className="page-link" prefetch={false}>
               degree
             </Link>
+            <Link href="/reviews" className="page-link" prefetch={false}>
+              reviews
+            </Link>
           </nav>
         </div>
       </div>

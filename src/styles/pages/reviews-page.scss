@@ -1,0 +1,36 @@
+.reviews-page {
+  // Clear the fixed header, as on the graph page.
+  margin-top: 72px;
+
+  .container {
+    max-width: 860px;
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+  }
+
+  &__title {
+    margin: 0 0 0.25rem;
+  }
+
+  &__subtitle {
+    margin: 0 0 1.5rem;
+    color: var(--colour-neutral-400);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    // Room for the fixed mobile bottom nav.
+    .container {
+      padding-bottom: 5rem;
+    }
+  }
+
+  .course-instructor-info {
+    flex-wrap: wrap;
+  }
+}

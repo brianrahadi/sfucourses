@@ -12,6 +12,7 @@ import type {
   Instructor,
   InstructorReviewData,
   InstructorReviewSummary,
+  RecentReview,
   Review,
 } from "@types";
 import { INSTRUCTOR_RMP_NAME_MAPPING } from "@const";
@@ -262,4 +263,13 @@ export async function popularInstructorNames(limit: number): Promise<string[]> {
 export function prerenderLimit(envVar: string | undefined, fallback: number) {
   const n = envVar === undefined ? fallback : parseInt(envVar, 10);
   return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+// ── Recent reviews page ────────────────────────────────────────────────────
+
+export const RECENT_REVIEWS_LIMIT = 100;
+
+/** The newest reviews across all instructors, newest first. */
+export function loadRecentReviews(): Promise<RecentReview[]> {
+  return api<RecentReview[]>(`/reviews/recent?limit=${RECENT_REVIEWS_LIMIT}`);
 }
