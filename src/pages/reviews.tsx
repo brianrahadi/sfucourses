@@ -1,5 +1,6 @@
 import { GetStaticProps } from "next";
 import Link from "next/link";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 import { Helmet } from "@components";
 import { StarIcon, BrainIcon } from "../components/ReviewIcons";
 import { INSTRUCTOR_REDIRECT_NAME_MAPPING } from "@const";
@@ -7,7 +8,7 @@ import { RecentReview } from "@types";
 import { loadRecentReviews } from "src/lib/pageData";
 import { sortReviews } from "src/utils/reviewSort";
 
-/** Refreshed hourly like the other review pages; retried sooner after a failure. */
+/** Refreshed hourly like the other review pages; retried sooner if the build failed to load them. */
 const REVALIDATE_SECONDS = 60 * 60;
 const RETRY_SECONDS = 5 * 60;
 
@@ -25,6 +26,10 @@ export const getStaticProps: GetStaticProps<ReviewsPageProps> = async () => {
     };
   } catch (err) {
     console.error("Failed to load recent reviews:", err);
+    // When a refresh fails, throwing makes Next.js keep serving the last good
+    // page; returning props would replace it with the error message. Only the
+    // build, which has no earlier page to keep, falls back to the message.
+    if (process.env.NEXT_PHASE !== PHASE_PRODUCTION_BUILD) throw err;
     return {
       props: { reviews: [], failed: true },
       revalidate: RETRY_SECONDS,
